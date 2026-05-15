@@ -972,9 +972,9 @@
               <option value="kids">Niños</option>
             </select>
             <div class="kids-hint" id="kidsHint">
-              Los productos para niños aplican un
-              <strong>5% de descuento</strong> adicional automáticamente en el
-              precio de venta.
+              Los productos para niños reciben un
+              <strong>5% de descuento adicional</strong>, para un total del
+              <strong>25% de descuento</strong>.
             </div>
           </div>
         </div>
@@ -1049,7 +1049,11 @@
         return "$" + Math.round(n).toLocaleString("es-CO");
       }
       function finalPrice(p) {
-        return p.price * 0.8; // 20% de descuento automático
+        if (p.audience === "kids") {
+          return p.price * 0.75; // 25% descuento
+        }
+
+        return p.price * 0.8; // 20% descuento
       }
 
       function showPage(id, btn) {
@@ -1143,7 +1147,7 @@
             </span>
 
             <span class="discount-badge">
-              -20%
+              ${isKids ? "-25%" : "-20%"}
             </span>
           </div>
 
